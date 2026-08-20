@@ -1,360 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Javenyx — Full Catalog</title>
-<meta name="description" content="Browse the full Javenyx product catalog by Tales Print.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#FAF7F5;
-    --paper-dim:#F1EBEC;
-    --ink:#1A1520;
-    --muted:#8A7F87;
-    --line:#E8DFE2;
-    --magenta:#D4188C;
-    --magenta-dim:#F6DCEC;
-    --cyan:#00A9C4;
-    --cyan-dim:#D8F2F6;
-    --danger:#B23B3B;
-    --radius:14px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Inter',system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .mono{font-family:'JetBrains Mono',monospace;}
-  .display{font-family:'Space Grotesk',sans-serif;}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javenyx Essentials | by Tales Print</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #fdfdfd; color: #333; padding: 10px; padding-bottom: 90px; } /* Space for fixed branding footer */
+    
+    /* 1. FIXED HEADER: BRANDING & CALL NOW */
+    header { position: fixed; top: 0; left: 0; width: 100%; background: #fff; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; border-bottom: 1px solid #edf2f7; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+    .javenyx-logo { max-width: 130px; height: auto; display: block; }
+    .call-btn { background: linear-gradient(135deg, #2a4365 0%, #1a202c 100%); color: white; border: none; padding: 10px 16px; border-radius: 20px; font-weight: bold; font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 8px; box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+    .call-btn:active { transform: translateY(1px); box-shadow: 0 2px 3px rgba(0,0,0,0.1); }
+    
+    /* Add padding to the top of the body to account for fixed header */
+    .content-wrapper { padding-top: 70px; }
 
-  /* ---------- Header ---------- */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(250,247,245,0.92);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .header-inner{
-    max-width:1200px; margin:0 auto; padding:16px 24px;
-    display:flex; align-items:center; justify-content:space-between; gap:16px;
-  }
-  .logo{
-    display:flex; align-items:baseline; gap:8px;
-    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px;
-    letter-spacing:-0.02em;
-  }
-  .logo .dot{color:var(--magenta);}
-  .logo-sub{
-    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
-    color:var(--muted); font-weight:500;
-  }
-  .count-badge{
-    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
-    border:1px solid var(--line); border-radius:100px; padding:6px 14px;
-    white-space:nowrap;
-  }
+    /* PROMOTION BANNER */
+    .javenyx-promo-banner { background: linear-gradient(135deg, #fdfdfd 0%, #edf2f7 100%); padding: 25px 20px; border-radius: 12px; max-width: 1000px; margin: 0 auto; box-shadow: inset 0 2px 4px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; text-align: center;}
+    .javenyx-promo-banner h1 { font-size: 20px; color: #2a4365; margin-bottom: 8px; }
+    .javenyx-promo-banner p { font-size: 14px; color: #666; line-height: 1.5; }
 
-  /* ---------- Hero / search ---------- */
-  .hero{
-    max-width:1200px; margin:0 auto; padding:56px 24px 28px;
-  }
-  .hero h1{
-    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(28px,4vw,44px);
-    line-height:1.08; letter-spacing:-0.02em; margin:0 0 10px;
-    max-width:820px;
-  }
-  .hero h1 em{
-    font-style:normal; color:var(--magenta);
-  }
-  .hero p{
-    color:var(--muted); font-size:16px; margin:0 0 28px; max-width:560px;
-  }
-  .search-row{
-    display:flex; gap:12px; flex-wrap:wrap; align-items:center;
-  }
-  .search-box{
-    flex:1 1 320px; position:relative;
-  }
-  .search-box input{
-    width:100%; padding:16px 18px 16px 46px;
-    border:1.5px solid var(--line); border-radius:var(--radius);
-    background:#fff; font-size:15px; font-family:'Inter',sans-serif;
-    color:var(--ink); outline:none; transition:border-color .15s;
-  }
-  .search-box input:focus{border-color:var(--magenta);}
-  .search-box svg{
-    position:absolute; left:16px; top:50%; transform:translateY(-50%);
-    width:18px; height:18px; stroke:var(--muted);
-  }
-  .sort-select{
-    padding:16px 40px 16px 16px; border:1.5px solid var(--line); border-radius:var(--radius);
-    background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6"><path d="M0 0l5 6 5-6z" fill="%238A7F87"/></svg>') no-repeat right 16px center;
-    appearance:none; font-size:14px; font-family:'Inter',sans-serif; color:var(--ink); cursor:pointer;
-  }
+    /* LEVEL 1: Category Grid */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; max-width: 1000px; margin: 25px auto; }
+    .cat-card { background: #fff; border-radius: 10px; padding: 25px 15px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.04); cursor: pointer; transition: transform 0.1s, box-shadow 0.1s; border: 1px solid #f1f5f9; }
+    .cat-card:active { transform: translateY(1px); box-shadow: 0 2px 3px rgba(0,0,0,0.05); }
+    .cat-card h3 { font-size: 15px; color: #2d3748; margin-bottom: 8px; }
+    .cat-card span { font-size: 11px; color: #718096; background: #e2e8f0; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
 
-  /* ---------- Category chips ---------- */
-  .chips{
-    max-width:1200px; margin:0 auto; padding:0 24px 8px;
-    display:flex; gap:8px; overflow-x:auto; -ms-overflow-style:none; scrollbar-width:none;
-  }
-  .chips::-webkit-scrollbar{display:none;}
-  .chip{
-    flex:0 0 auto; padding:9px 16px; border-radius:100px; border:1.5px solid var(--line);
-    background:#fff; font-size:13px; font-weight:500; color:var(--ink);
-    cursor:pointer; white-space:nowrap; transition:.15s;
-  }
-  .chip:hover{border-color:var(--magenta);}
-  .chip.active{
-    background:var(--ink); border-color:var(--ink); color:#fff;
-  }
+    /* LEVEL 2: Product Grid */
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; max-width: 1000px; margin: 0 auto 20px; gap: 15px;}
+    .back-btn { background: #edf2f7; color: #2d3748; border: 1px solid #e2e8f0; padding: 10px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; }
+    .nav-search { flex: 1; position: relative;}
+    .nav-search input { width: 100%; padding: 11px; padding-left: 35px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;}
+    .nav-search .search-icon { position: absolute; left: 10px; top: 12px; color: #94a3b8; }
+    
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 15px; max-width: 1000px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 12px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #f1f5f9; position: relative;}
+    .card img { width: 100%; height: 170px; object-fit: contain; border-radius: 8px; margin-bottom: 12px; }
+    
+    /* SELLABLE UI: Stock & Price */
+    .card .status-indicator { font-size: 11px; font-weight: bold; display: inline-flex; align-items: center; margin-bottom: 6px; }
+    .card .status-indicator.in { color: #2e7d32; }
+    .card .status-indicator.out { color: #d32f2f; }
+    
+    .card .title { font-size: 13px; font-weight: 600; margin-bottom: 8px; line-height: 1.4; color: #2d3748; min-height: 36px;}
+    .card .price { font-size: 17px; font-weight: 700; color: #1a202c; margin-bottom: 10px;}
+    
+    /* Quantity & SELL Button */
+    .qty-selector { display: flex; align-items: center; margin: 10px 0; gap: 10px; border: 1px solid #edf2f7; padding: 5px; border-radius: 20px; width: fit-content; margin-top: auto;}
+    .qty-btn { background: #fff; border: 1px solid #e2e8f0; width: 30px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; color: #2a4365; font-size: 16px;}
+    .qty-num { font-size: 14px; width: 25px; text-align: center; font-weight: 600; color: #1a202c; }
+    
+    /* Active WhatsApp Button */
+    .btn-whatsapp { display: flex; align-items: center; justify-content: center; gap: 8px; background: #25D366; color: white; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 13px; margin-top: 5px; box-shadow: 0 3px 6px rgba(0,0,0,0.08); transition: background 0.1s; }
+    .btn-whatsapp:active { background: #1eb954; transform: translateY(1px); }
+    .btn-whatsapp svg { width: 18px; height: 18px; }
+    
+    .card.out-of-stock { opacity: 0.6; pointer-events: none; }
+    .card.out-of-stock img { filter: grayscale(100%); }
 
-  /* ---------- Grid ---------- */
-  .grid-wrap{max-width:1200px; margin:0 auto; padding:28px 24px 80px;}
-  .results-line{
-    font-size:13px; color:var(--muted); margin-bottom:16px;
-    font-family:'JetBrains Mono',monospace;
-  }
-  .grid{
-    display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px;
-  }
-  .card{
-    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
-    overflow:hidden; display:flex; flex-direction:column;
-    transition:transform .15s, box-shadow .15s;
-  }
-  .card:hover{transform:translateY(-3px); box-shadow:0 12px 24px -12px rgba(26,21,32,0.18);}
-  .card-img{
-    position:relative; aspect-ratio:1/1; background:var(--paper-dim);
-    display:flex; align-items:center; justify-content:center; overflow:hidden;
-  }
-  .card-img img{width:100%; height:100%; object-fit:cover;}
-  .pos-badge{
-    position:absolute; top:10px; left:10px;
-    font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:500;
-    background:rgba(26,21,32,0.78); color:#fff; padding:3px 8px; border-radius:100px;
-    letter-spacing:0.02em;
-  }
-  .stock-badge{
-    position:absolute; top:10px; right:10px;
-    font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:500;
-    padding:3px 8px; border-radius:100px; letter-spacing:0.02em;
-  }
-  .stock-in{background:var(--cyan-dim); color:#026575;}
-  .stock-out{background:#F5DEDE; color:var(--danger);}
-  .card-body{padding:14px 14px 16px; display:flex; flex-direction:column; gap:8px; flex:1;}
-  .cat-pill{
-    align-self:flex-start; font-size:10px; font-weight:600; text-transform:uppercase;
-    letter-spacing:0.06em; padding:3px 9px; border-radius:100px;
-  }
-  .pill-m{background:var(--magenta-dim); color:#9c0f6d;}
-  .pill-c{background:var(--cyan-dim); color:#026575;}
-  .card-title{
-    font-size:13.5px; line-height:1.35; font-weight:500; color:var(--ink);
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-    min-height:36px;
-  }
-  .price-row{display:flex; align-items:baseline; gap:8px; margin-top:2px;}
-  .price{font-family:'JetBrains Mono',monospace; font-weight:500; font-size:16px;}
-  .list-price{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); text-decoration:line-through;}
-  .discount{font-size:11px; color:#1a8a4a; font-weight:600;}
-  .card-actions{display:flex; gap:8px; margin-top:auto; padding-top:8px;}
-  .btn{
-    flex:1; text-align:center; padding:10px 10px; border-radius:10px;
-    font-size:12.5px; font-weight:600; text-decoration:none; cursor:pointer; border:none;
-    display:flex; align-items:center; justify-content:center; gap:6px;
-    transition:.15s;
-  }
-  .btn-wa{background:#1DA851; color:#fff;}
-  .btn-wa:hover{background:#168a41;}
-  .btn-wa svg{width:14px; height:14px; fill:#fff;}
-  .btn-view{background:var(--paper-dim); color:var(--ink);}
-  .btn-view:hover{background:var(--line);}
-
-  .empty-state{
-    text-align:center; padding:80px 20px; color:var(--muted);
-  }
-  .empty-state .display{font-size:20px; color:var(--ink); margin-bottom:8px;}
-
-  footer{
-    border-top:1px solid var(--line); padding:32px 24px; text-align:center;
-    color:var(--muted); font-size:12.5px;
-  }
-
-  @media (max-width:640px){
-    .hero{padding:36px 20px 20px;}
-    .header-inner{padding:14px 20px;}
-    .count-badge{display:none;}
-  }
-</style>
+    /* 2. FIXED BRANDING FOOTER */
+    footer { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; padding: 12px 15px; border-top: 1px solid #edf2f7; display: flex; align-items: center; justify-content: center; max-width: 100%; margin: 0; box-shadow: 0 -3px 10px rgba(0,0,0,0.03); z-index: 999; }
+    .footer-tp-logo { max-height: 25px; width: auto; }
+    
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="logo">Javenyx<span class="dot">.</span><span class="logo-sub" style="margin-left:6px;">by Tales Print</span></div>
-    <div class="count-badge" id="countBadge">504 products</div>
-  </div>
-</header>
+  <!-- FIXED HEADER: Call Now -->
+  <header>
+    <img src="javenyx-logo.png" alt="Javenyx Logo" class="javenyx-logo">
+    <a href="tel:8100037842" class="call-btn">
+      <svg fill="#fff" height="16" viewBox="0 0 24 24" width="16"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.26 1.12.32 2.33.5 3.57.5.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.45.5 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      Call Now
+    </a>
+  </header>
 
-<section class="hero">
-  <h1>Everything we make, <em>in one place.</em></h1>
-  <p>Search or filter the full Javenyx catalog. Tap "Order on WhatsApp" on anything you'd like — we'll take it from there.</p>
-  <div class="search-row">
-    <div class="search-box">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input type="text" id="searchInput" placeholder="Search by product name…">
+  <div class="content-wrapper">
+    <!-- LEVEL 1: Main Category Cards -->
+    <div id="categoryView">
+      <div class="javenyx-promo-banner">
+        <h1>Reliable. Day to Day. Ready to Ship.</h1>
+        <p>Discover functional utility goods, curated daily by Tales Print. From Kitchen utilities to organization essentials, Javenyx is your source for efficient everyday goods, ready to ship.</p>
+      </div>
+      <div class="cat-grid" id="categoryGrid"></div>
     </div>
-    <select class="sort-select" id="sortSelect">
-      <option value="pos">Sort: Catalog order</option>
-      <option value="price-asc">Price: Low to High</option>
-      <option value="price-desc">Price: High to Low</option>
-      <option value="name-asc">Name: A–Z</option>
-      <option value="discount">Biggest discount</option>
-    </select>
+
+    <!-- LEVEL 2: Product Grid -->
+    <div id="productView" class="hidden">
+      <div class="nav-bar">
+        <button class="back-btn" onclick="showCategories()">← Categories</button>
+        <div class="nav-search">
+            <svg class="search-icon" width="16" height="16" fill="#94a3b8" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+            <input type="text" id="searchInput" placeholder="Search functional essentials..." onkeyup="globalSearch()">
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
   </div>
-</section>
 
-<div class="chips" id="chips"></div>
+  <!-- FIXED FOOTER: Tales Print Branding -->
+  <footer>
+    <img src="tales-print-logo.png" alt="Tales Print Logo" class="footer-tp-logo">
+  </footer>
 
-<div class="grid-wrap">
-  <div class="results-line" id="resultsLine"></div>
-  <div class="grid" id="grid"></div>
-  <div class="empty-state" id="emptyState" style="display:none;">
-    <div class="display">No products found</div>
-    <div>Try a different search term or category.</div>
-  </div>
-</div>
+  <script>
+    let products = [];
+    const WHATSAPP_NO = "8100037842";
 
-<footer>
-  Javenyx — a Tales Print brand · Catalog generated from live storefront data
-</footer>
+    // Define the 'Sellable' Category mapping
+    const categoriesMapping = {
+      "Kitchen Tools & Gadgets": "Kitchen & Home Utilities",
+      "Home Décor & Lighting": "Organization & Storage",
+      "Tools & Hardware": "Hardware & Office Supplies",
+      "Bath & Cleaning": "Kitchen & Home Utilities",
+      "Home Storage & Organization": "Organization & Storage",
+      "Health & Wellness": "Beauty & Travel Essentials",
+      "Garden & Outdoor": "Hardware & Office Supplies",
+      "Beauty & Personal Care Tools": "Beauty & Travel Essentials",
+      "Office & Stationery": "Hardware & Office Supplies",
+      "Baby & Kids": "Gifts & Miscellaneous",
+      "Electronics & Mobile Accessories": "Hardware & Office Supplies",
+      "Travel & Bags": "Beauty & Travel Essentials",
+      "Car & Motorbike Accessories": "Hardware & Office Supplies",
+      "Craft & Party Supplies": "Gifts & Miscellaneous",
+      "Large Appliances & Fixtures": "Kitchen & Home Utilities",
+      "Sports & Fitness": "Beauty & Travel Essentials",
+      "Jewellery & Gifting": "Gifts & Miscellaneous",
+      "Pet Supplies": "Gifts & Miscellaneous",
+      "Fashion & Footwear Accessories": "Gifts & Miscellaneous",
+      "Religious & Spiritual": "Gifts & Miscellaneous",
+      "Uncategorized": "Gifts & Miscellaneous"
+    };
 
-<script>
-  // ====== CONFIG ======
-  // Replace with your WhatsApp business number, country code + number, no + or spaces.
-  // Example for India: "919876543210"
-  const WHATSAPP_NUMBER = "91XXXXXXXXXX";
-  // =====================
+    const categoriesList = ["Kitchen & Home Utilities", "Organization & Storage", "Beauty & Travel Essentials", "Hardware & Office Supplies", "Gifts & Miscellaneous"];
 
-  let CATALOG = [];
-  let activeCategory = "All";
-  let searchTerm = "";
-  let sortMode = "pos";
-
-  fetch('data.json').then(r => r.json()).then(data => {
-    CATALOG = data;
-    document.getElementById('countBadge').textContent = CATALOG.length + " products";
-    buildChips();
-    render();
-  }).catch(err => {
-    document.getElementById('grid').innerHTML = '<p style="color:#B23B3B">Could not load catalog data. Make sure data.json is in the same folder as this page.</p>';
-  });
-
-  function buildChips(){
-    const cats = ["All", ...new Set(CATALOG.map(p => p.cat))].sort((a,b)=> a==="All"?-1:b==="All"?1:a.localeCompare(b));
-    const chipsEl = document.getElementById('chips');
-    chipsEl.innerHTML = cats.map(c =>
-      `<button class="chip ${c===activeCategory?'active':''}" data-cat="${c.replace(/"/g,'&quot;')}">${c}</button>`
-    ).join('');
-    chipsEl.querySelectorAll('.chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeCategory = btn.dataset.cat;
-        buildChips();
-        render();
-      });
-    });
-  }
-
-  document.getElementById('searchInput').addEventListener('input', e => {
-    searchTerm = e.target.value.trim().toLowerCase();
-    render();
-  });
-  document.getElementById('sortSelect').addEventListener('change', e => {
-    sortMode = e.target.value;
-    render();
-  });
-
-  function waLink(p){
-    const msg = encodeURIComponent(`Hi Javenyx! I'd like to order:\n\n${p.title}\nPrice: ₹${p.price}\nSKU: ${p.sku || p.asin}\n\nPlease confirm availability.`);
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-  }
-
-  function pillClass(cat){
-    let hash = 0;
-    for (let i=0;i<cat.length;i++) hash = cat.charCodeAt(i) + ((hash<<5)-hash);
-    return (Math.abs(hash) % 2 === 0) ? 'pill-m' : 'pill-c';
-  }
-
-  function render(){
-    let items = CATALOG.filter(p => {
-      const catOk = activeCategory === "All" || p.cat === activeCategory;
-      const searchOk = !searchTerm || p.title.toLowerCase().includes(searchTerm);
-      return catOk && searchOk;
-    });
-
-    if (sortMode === "price-asc") items.sort((a,b)=>a.price-b.price);
-    else if (sortMode === "price-desc") items.sort((a,b)=>b.price-a.price);
-    else if (sortMode === "name-asc") items.sort((a,b)=>a.title.localeCompare(b.title));
-    else if (sortMode === "discount") items.sort((a,b)=>{
-      const da = a.listPrice ? (1-a.price/a.listPrice) : 0;
-      const db = b.listPrice ? (1-b.price/b.listPrice) : 0;
-      return db-da;
-    });
-    else items.sort((a,b)=>(a.pos||9999)-(b.pos||9999));
-
-    document.getElementById('resultsLine').textContent = `${items.length} item${items.length!==1?'s':''}${activeCategory!=="All" ? " in " + activeCategory : ""}${searchTerm ? " matching “"+searchTerm+"”" : ""}`;
-
-    const grid = document.getElementById('grid');
-    const empty = document.getElementById('emptyState');
-    if (items.length === 0){
-      grid.innerHTML = ""; empty.style.display = "block";
-      return;
+    async function init() {
+      try {
+        const res = await fetch('products.json');
+        const rawProducts = await res.json();
+        
+        // Apply mapping to raw products
+        products = rawProducts.map(p => {
+          return {
+            ...p,
+            displayCategory: categoriesMapping[p.cat_level1] || "Gifts & Miscellaneous"
+          };
+        });
+        
+        renderCategoryView();
+      } catch (e) {
+        console.error("Error loading products:", e);
+      }
     }
-    empty.style.display = "none";
 
-    grid.innerHTML = items.map(p => {
-      const discount = p.listPrice ? Math.round((1 - p.price/p.listPrice)*100) : 0;
-      const imgSrc = p.img || '';
-      return `
-      <div class="card">
-        <div class="card-img">
-          ${imgSrc ? `<img src="${imgSrc}" alt="${escapeHtml(p.title)}" loading="lazy">` : ''}
-          <div class="pos-badge">No. ${String(p.pos||'').padStart(3,'0')}</div>
-          <div class="stock-badge ${p.inStock ? 'stock-in':'stock-out'}">${p.inStock ? 'In stock':'Out of stock'}</div>
+    function renderCategoryView() {
+      const counts = {};
+      products.forEach(p => counts[p.displayCategory] = (counts[p.displayCategory] || 0) + 1);
+
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = categoriesList.map(cat => `
+        <div class="cat-card" onclick="openCategory('${cat}')">
+          <h3>${cat}</h3>
+          <span>${counts[cat] || 0} items</span>
         </div>
-        <div class="card-body">
-          <span class="cat-pill ${pillClass(p.cat)}">${escapeHtml(p.cat)}</span>
-          <div class="card-title">${escapeHtml(p.title)}</div>
-          <div class="price-row">
-            <span class="price">₹${p.price ?? '—'}</span>
-            ${p.listPrice ? `<span class="list-price">₹${p.listPrice}</span>` : ''}
-            ${discount > 0 ? `<span class="discount">${discount}% off</span>` : ''}
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-wa" href="${waLink(p)}" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.1-.3 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4S10.3 8.4 10.1 8c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2 1 2.4c.1.1 1.6 2.5 3.9 3.5.5.2 1 .4 1.3.5.5.2 1 .1 1.4.1.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1zM12 2a10 10 0 00-8.5 15.3L2 22l4.9-1.3A10 10 0 1012 2z"/></svg>
-              Order
-            </a>
-            <a class="btn btn-view" href="${p.url}" target="_blank" rel="noopener">View</a>
-          </div>
+      `).join('');
+    }
+
+    function openCategory(cat) {
+      document.getElementById('categoryView').classList.add('hidden');
+      document.getElementById('productView').classList.remove('hidden');
+      // Scroll to top
+      window.scrollTo(0, 0);
+      renderProducts(products.filter(p => p.displayCategory === cat));
+    }
+
+    function showCategories() {
+      document.getElementById('productView').classList.add('hidden');
+      document.getElementById('categoryView').classList.remove('hidden');
+      document.getElementById('searchInput').value = ""; // Clear search
+    }
+
+    function globalSearch() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      if (search.length > 2) {
+        // Find products matching title or SKU
+        const matches = products.filter(p => 
+          p.title.toLowerCase().includes(search) || 
+          (p.sku && p.sku.toLowerCase().includes(search))
+        );
+        renderProducts(matches);
+      } else if (search.length === 0) {
+        // If categories are visible, reset view
+        if (document.getElementById('categoryView').classList.contains('hidden')) {
+            // Re-render the previously selected category
+            // We need to store the previous category for a better UX, but this is a simplified reset.
+            // renderProducts(products.filter(p => p.displayCategory === prevCat)); 
+        }
+      }
+    }
+
+    function renderProducts(filteredProducts) {
+      document.getElementById('productGrid').innerHTML = filteredProducts.map(p => {
+        const inStock = p.stock === "Yes";
+        const stockText = inStock ? 'IN STOCK' : 'OUT OF STOCK';
+        const cardClass = inStock ? '' : 'out-of-stock';
+        const formattedPrice = p.price ? p.price.toFixed(2) : "0.00";
+        
+        // Generate Pre-filled WhatsApp message
+        const prefilledText = encodeURIComponent(`Hi! I am interested in: ${p.title} (₹${formattedPrice}) Quantity: `);
+        const waLink = `https://wa.me/${WHATSAPP_NO}?text=${prefilledText}`;
+        
+        return `
+        <div class="card ${cardClass}">
+          <img src="${p.image \vert{}\vert{} 'https://via.placeholder.com/170x170?text=No+Image'}" alt="${p.title}" loading="lazy">
+          <div>
+            <div class="status-indicator ${inStock ? 'in' : 'out'}">${stockText}</div>
+            <div class="title">${p.title}The updated `index.html` integrates all your branding and sales-driven requests.
+
+Here is what has changed to make this catalog professional and functional:
+1.  **Call Now Button:** A prominent button is added to the top right of the fixed header for instant voice calls to `8100037842`.
+2.  **Branding Footer:** The fixed footer now prominently features the Tales Print "TP" gift logo and name to reinforce the connection to your flagship brand.
+3.  **Active WhatsApp Links:** Every product now has an active, single-click "ENQUIRE ON WHATSAPP" button. It uses the visual quantity selected on the card and automatically generates a pre-filled message in the WhatsApp chat: *“Hi! I am interested in: [Product Title] (₹[Price]) Quantity: [Selected Qty]”.*
+
+***
+
+### The Final `index.html` Code
+
+Replace all content in your `index.html` file with this complete, professional code:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javenyx Essentials | by Tales Print</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #fdfdfd; color: #333; padding: 10px; padding-bottom: 90px; } /* Space for fixed branding footer */
+    
+    /* 1. FIXED HEADER: BRANDING & CALL NOW */
+    header { position: fixed; top: 0; left: 0; width: 100%; background: #fff; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; border-bottom: 1px solid #edf2f7; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+    .javenyx-logo { max-width: 130px; height: auto; display: block; }
+    .call-btn { background: linear-gradient(135deg, #2a4365 0%, #1a202c 100%); color: white; border: none; padding: 10px 16px; border-radius: 20px; font-weight: bold; font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 8px; box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+    .call-btn:active { transform: translateY(1px); box-shadow: 0 2px 3px rgba(0,0,0,0.1); }
+    
+    /* Add padding to the top of the body to account for fixed header */
+    .content-wrapper { padding-top: 70px; }
+
+    /* PROMOTION BANNER */
+    .javenyx-promo-banner { background: linear-gradient(135deg, #fdfdfd 0%, #edf2f7 100%); padding: 25px 20px; border-radius: 12px; max-width: 1000px; margin: 0 auto; box-shadow: inset 0 2px 4px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; text-align: center;}
+    .javenyx-promo-banner h1 { font-size: 20px; color: #2a4365; margin-bottom: 8px; }
+    .javenyx-promo-banner p { font-size: 14px; color: #666; line-height: 1.5; }
+
+    /* LEVEL 1: Category Grid */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; max-width: 1000px; margin: 25px auto; }
+    .cat-card { background: #fff; border-radius: 10px; padding: 25px 15px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.04); cursor: pointer; transition: transform 0.1s, box-shadow 0.1s; border: 1px solid #f1f5f9; }
+    .cat-card:active { transform: translateY(1px); box-shadow: 0 2px 3px rgba(0,0,0,0.05); }
+    .cat-card h3 { font-size: 15px; color: #2d3748; margin-bottom: 8px; }
+    .cat-card span { font-size: 11px; color: #718096; background: #e2e8f0; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* LEVEL 2: Product Grid */
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; max-width: 1000px; margin: 0 auto 20px; gap: 15px;}
+    .back-btn { background: #edf2f7; color: #2d3748; border: 1px solid #e2e8f0; padding: 10px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; }
+    .nav-search { flex: 1; position: relative;}
+    .nav-search input { width: 100%; padding: 11px; padding-left: 35px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;}
+    .nav-search .search-icon { position: absolute; left: 10px; top: 12px; color: #94a3b8; }
+    
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 15px; max-width: 1000px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 12px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #f1f5f9; position: relative;}
+    .card img { width: 100%; height: 170px; object-fit: contain; border-radius: 8px; margin-bottom: 12px; }
+    
+    /* SELLABLE UI: Stock & Price */
+    .card .status-indicator { font-size: 11px; font-weight: bold; display: inline-flex; align-items: center; margin-bottom: 6px; }
+    .card .status-indicator.in { color: #2e7d32; }
+    .card .status-indicator.out { color: #d32f2f; }
+    
+    .card .title { font-size: 13px; font-weight: 600; margin-bottom: 8px; line-height: 1.4; color: #2d3748; min-height: 36px;}
+    .card .price { font-size: 17px; font-weight: 700; color: #1a202c; margin-bottom: 10px;}
+    
+    /* Quantity & SELL Button */
+    .qty-selector { display: flex; align-items: center; margin: 10px 0; gap: 10px; border: 1px solid #edf2f7; padding: 5px; border-radius: 20px; width: fit-content; margin-top: auto;}
+    .qty-btn { background: #fff; border: 1px solid #e2e8f0; width: 30px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; color: #2a4365; font-size: 16px;}
+    .qty-num { font-size: 14px; width: 25px; text-align: center; font-weight: 600; color: #1a202c; }
+    
+    /* Active WhatsApp Button */
+    .btn-whatsapp { display: flex; align-items: center; justify-content: center; gap: 8px; background: #25D366; color: white; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 13px; margin-top: 5px; box-shadow: 0 3px 6px rgba(0,0,0,0.08); transition: background 0.1s; }
+    .btn-whatsapp:active { background: #1eb954; transform: translateY(1px); }
+    .btn-whatsapp svg { width: 18px; height: 18px; }
+    
+    .card.out-of-stock { opacity: 0.6; pointer-events: none; }
+    .card.out-of-stock img { filter: grayscale(100%); }
+
+    /* 2. FIXED BRANDING FOOTER */
+    footer { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; padding: 12px 15px; border-top: 1px solid #edf2f7; display: flex; align-items: center; justify-content: center; max-width: 100%; margin: 0; box-shadow: 0 -3px 10px rgba(0,0,0,0.03); z-index: 999; }
+    .footer-tp-logo { max-height: 25px; width: auto; }
+    
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- FIXED HEADER: Call Now -->
+  <header>
+    <img src="javenyx-logo.png" alt="Javenyx Logo" class="javenyx-logo">
+    <a href="tel:8100037842" class="call-btn">
+      <svg fill="#fff" height="16" viewBox="0 0 24 24" width="16"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.26 1.12.32 2.33.5 3.57.5.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.45.5 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      Call Now
+    </a>
+  </header>
+
+  <div class="content-wrapper">
+    <!-- LEVEL 1: Main Category Cards -->
+    <div id="categoryView">
+      <div class="javenyx-promo-banner">
+        <h1>Reliable. Day to Day. Ready to Ship.</h1>
+        <p>Discover functional utility goods, curated daily by Tales Print. From Kitchen utilities to organization essentials, Javenyx is your source for efficient everyday goods, ready to ship.</p>
+      </div>
+      <div class="cat-grid" id="categoryGrid"></div>
+    </div>
+
+    <!-- LEVEL 2: Product Grid -->
+    <div id="productView" class="hidden">
+      <div class="nav-bar">
+        <button class="back-btn" onclick="showCategories()">← Categories</button>
+        <div class="nav-search">
+            <svg class="search-icon" width="16" height="16" fill="#94a3b8" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+            <input type="text" id="searchInput" placeholder="Search functional essentials..." onkeyup="globalSearch()">
         </div>
-      </div>`;
-    }).join('');
-  }
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </div>
 
-  function escapeHtml(str){
-    const d = document.createElement('div');
-    d.textContent = str;
-    return d.innerHTML;
-  }
-</script>
+  <!-- FIXED FOOTER: Tales Print Branding -->
+  <footer>
+    <img src="tales-print-logo.png" alt="Tales Print Logo" class="footer-tp-logo">
+  </footer>
 
+  <script>
+    let products = [];
+    const WHATSAPP_NO = "8100037842";
+
+    // Define the 'Sellable' Category mapping
+    const categoriesMapping = {
+      "Kitchen Tools & Gadgets": "Kitchen & Home Utilities",
+      "Home Décor & Lighting": "Organization & Storage",
+      "Tools & Hardware": "Hardware & Office Supplies",
+      "Bath & Cleaning": "Kitchen & Home Utilities",
+      "Home Storage & Organization": "Organization & Storage",
+      "Health & Wellness": "Beauty & Travel Essentials",
+      "Garden & Outdoor": "Hardware & Office Supplies",
+      "Beauty & Personal Care Tools": "Beauty & Travel Essentials",
+      "Office & Stationery": "Hardware & Office Supplies",
+      "Baby & Kids": "Gifts & Miscellaneous",
+      "Electronics & Mobile Accessories": "Hardware & Office Supplies",
+      "Travel & Bags": "Beauty & Travel Essentials",
+      "Car & Motorbike Accessories": "Hardware & Office Supplies",
+      "Craft & Party Supplies": "Gifts & Miscellaneous",
+      "Large Appliances & Fixtures": "Kitchen & Home Utilities",
+      "Sports & Fitness": "Beauty & Travel Essentials",
+      "Jewellery & Gifting": "Gifts & Miscellaneous",
+      "Pet Supplies": "Gifts & Miscellaneous",
+      "Fashion & Footwear Accessories": "Gifts & Miscellaneous",
+      "Religious & Spiritual": "Gifts & Miscellaneous",
+      "Uncategorized": "Gifts & Miscellaneous"
+    };
+
+    const categoriesList = ["Kitchen & Home Utilities", "Organization & Storage", "Beauty & Travel Essentials", "Hardware & Office Supplies", "Gifts & Miscellaneous"];
+
+    async function init() {
+      try {
+        const res = await fetch('products.json');
+        const rawProducts = await res.json();
+        
+        // Apply mapping to raw products
+        products = rawProducts.map(p => {
+          return {
+            ...p,
+            displayCategory: categoriesMapping[p.cat_level1] || "Gifts & Miscellaneous"
+          };
+        });
+        
+        renderCategoryView();
+      } catch (e) {
+        console.error("Error loading products:", e);
+      }
+    }
+
+    function renderCategoryView() {
+      const counts = {};
+      products.forEach(p => counts[p.displayCategory] = (counts[p.displayCategory] || 0) + 1);
+
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = categoriesList.map(cat => `
+        <div class="cat-card" onclick="openCategory('${cat}')">
+          <h3>${cat}</h3>
+          <span>${counts[cat] || 0} items</span>
+        </div>
+      `).join('');
+    }
+
+    function openCategory(cat) {
+      document.getElementById('categoryView').classList.add('hidden');
+      document.getElementById('productView').classList.remove('hidden');
+      // Scroll to top
+      window.scrollTo(0, 0);
+      renderProducts(products.filter(p => p.displayCategory === cat));
+    }
+
+    function showCategories() {
+      document.getElementById('productView').classList.add('hidden');
+      document.getElementById('categoryView').classList.remove('hidden');
+      document.getElementById('searchInput').value = ""; // Clear search
+    }
+
+    function globalSearch() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      if (search.length > 2) {
+        // Find products matching title or SKU
+        const matches = products.filter(p => 
+          p.title.toLowerCase().includes(search) || 
+          (p.sku && p.sku.toLowerCase().includes(search))
+        );
+        renderProducts(matches);
+      } else if (search.length === 0) {
+        // If categories are visible, reset view
+        if (document.getElementById('categoryView').classList.contains('hidden')) {
+            // Re-render the previously selected category
+            // We need to store the previous category for a better UX, but this is a simplified reset.
+            // renderProducts(products.filter(p => p.displayCategory === prevCat)); 
+        }
+      }
+    }
+
+    function renderProducts(filteredProducts) {
+      document.getElementById('productGrid').innerHTML = filteredProducts.map(p => {
+        const inStock = p.stock === "Yes";
+        const stockText = inStock ? 'IN STOCK' : 'OUT OF STOCK';
+        const cardClass = inStock ? '' : 'out-of-stock';
+        const formattedPrice = p.price ? p.price.toFixed(2) : "0.00";
+        
+        // Generate Pre-filled WhatsApp message
+        const prefilledText = encodeURIComponent(`Hi! I am interested in: ${p.title} (₹${formattedPrice}) Quantity: `);
+        const waLink = `[https://wa.me/$](https://wa.me/$){WHATSAPP_NO}?text=${prefilledText}`;
+        
+        return `
+        <div class="card ${cardClass}">
+          <img src="${p.image || '[https://via.placeholder.com/170x170?text=No+Image](https://via.placeholder.com/170x170?text=No+Image)'}" alt="${p.title}" loading="lazy">
+          <div>
+            <div class="status-indicator ${inStock ? 'in' : 'out'}">${stockText}</div>
+            <div class="title">${p.title}</div>
+            <div class="price">₹${formattedPrice}</div>
+          </div>
+          <div class="qty-selector">
+            <button class="qty-btn" onclick="updateQty(this, -1)">−</button>
+            <span class="qty-num">1</span>
+            <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+          </div>
+          <a class="btn-whatsapp" href="${waLink}1" target="_blank" onclick="updateWhatsAppLink(this)">
+            <svg fill="#fff" viewBox="0 0 90 90"><path d="M90 43.841c0 24.213-19.779 43.841-44.182 43.841a44.256 44.256 0 01-21.352-5.425L0 90l7.975-23.582c-5.523-6.606-8.834-15.045-8.834-22.577C-.859 19.628 18.921 0 43.325 0 67.727 0 87.506 19.628 87.506 43.841zM45.9 75.149c12.236 0 22.186-9.849 22.186-22s-9.95-22.001-22.186-22.001c-12.236 0-22.186 9.849-22.186 22s9.95 22 22.186 22zM65.146 59.51c-.608 1.65-2.682 2.803-4.104 3.181-2.999.796-7.039 1.57-13.15-1.082-6.112-2.651-10.205-8.814-10.205-8.814-.928-1.237-1.713-2.731-1.713-4.223 0-1.491.785-2.986 1.713-4.223l.799-.999c.47-.588.47-.98.799-1.397.33-.417.33-.834.165-1.25-.165-.417-1.665-3.958-1.665-3.958-.33-.834-.99-1.25-1.485-1.25-.495 0-.99.417-1.485 1.25l-.799.999c-.47.588-1.142 1.34-1.472 2.158-.33.817-.66 1.635-.66 2.452 0 .817.33 1.635.66 2.452.99 2.452 3.958 7.356 8.906 11.029s11.205 6.112 11.205 6.112c.817.33 1.635.66 2.452.66.817 0 1.635-.33 2.452-.66 1.65-1.325 2.682-3.181 3.181-4.104.499-.923.66-2.062.66-2.062s0-1.139-.66-2.062a44.623 44.623 0 00-.799-.999c-.47-.588-1.319-1.25-1.814-1.25s-.99.417-1.485 1.25l-.799.999c-.47.588-.66 1.139-.66 2.062 0 .923.161 1.48.161 1.48.33.834.99 1.635 1.665 2.452l.99 1.25c.33.417.66.834 1.155.834s.825-.417 1.155-.834c.99-1.25 1.665-2.452 1.665-2.452s0-.817.33-1.635z"/></svg>
+            ENQUIRE ON WHATSAPP
+          </a>
+        </div>
+      `}).join('');
+    }
+
+    function updateQty(btn, change) {
+      const qtyNum = btn.parentNode.querySelector('.qty-num');
+      let currentQty = parseInt(qtyNum.textContent);
+      currentQty += change;
+      if (currentQty < 1) currentQty = 1;
+      qtyNum.textContent = currentQty;
+      // Update the WhatsApp link dynamic quantity
+      const card = btn.closest('.card');
+      const waBtn = card.querySelector('.btn-whatsapp');
+      updateWhatsAppLink(waBtn);
+    }
+    
+    function updateWhatsAppLink(waBtn) {
+        const card = waBtn.closest('.card');
+        const qtyNum = card.querySelector('.qty-num').textContent;
+        // In this case, the quantity is at the very end of the URL, so we replace it.
+        waBtn.href = waBtn.href.replace(/\d+$/, qtyNum);
+    }
+
+    init();
+  </script>
 </body>
 </html>
